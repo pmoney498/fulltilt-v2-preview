@@ -348,3 +348,14 @@ blockquote { margin: 26px 0 0; padding: 20px 22px; border-radius: 16px; backgrou
 .rv { rotate: x 14deg; transform-origin: 50% 100%; transition-property: opacity, translate, scale, rotate; }
 .rv.in { rotate: x 0deg; }
 @media (prefers-reduced-motion: reduce) { .rv { rotate: none !important; } }
+/* phone timeline: label stacked over the step, line runs dot-center to dot-center */
+@media (max-width: 859px) {
+  .road::before { display: none; }
+  .road li { grid-template-columns: 1fr; gap: 2px; padding: 12px 0 12px 44px; text-align: left; }
+  .road li::before { top: 15px; }                     /* dot center = 15 + 9.5 = 24.5 */
+  .road li:not(:last-child)::after { content: ""; position: absolute; left: 11px; width: 3px; top: 24.5px; bottom: -24.5px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--green)); z-index: -1; }
+  .road li { z-index: 0; }
+}
+/* carrier logos: the files are light, made for dark grounds, so render them as dark silhouettes on white */
+.set img { filter: brightness(0); opacity: 0.55; }
