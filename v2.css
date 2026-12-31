@@ -325,3 +325,26 @@ blockquote { margin: 26px 0 0; padding: 20px 22px; border-radius: 16px; backgrou
 }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .row2 .field { min-width: 0; }
+
+/* ===== UI check fixes (Parker 2026-12-31: centered, lines aligned, flows in naturally) ===== */
+/* 1. one alignment rule: section openers and the hero are centered at every width */
+.hero-l, .sec .wrap > .over, .sec .wrap > h2, .closer, .logos2 p { text-align: center; }
+.chips { justify-content: center; }
+.hero-l .sub { margin-left: auto; margin-right: auto; }
+.hero-l .micro { text-align: center; }
+.sec .wrap > h2 { margin-left: auto; margin-right: auto; max-width: 18ch; text-wrap: balance; }
+.money, .tile { text-align: center; }
+.money-n { justify-content: center; }
+@media (min-width: 860px) {
+  .hero-in > .hero-l .btn-gold.big { display: flex; margin: 0 auto; }
+  .hero-l .micro { text-align: center; }
+  .sec .wrap > h2 { max-width: 22ch; }
+}
+/* 2. the phone timeline sits centered as one column, dots exactly on the line */
+@media (max-width: 859px) { .road { max-width: 420px; margin: 0 auto; } }
+@media (min-width: 860px) { .road li::before { top: 3px; } }   /* dot center 12.5 = line center 12.5 */
+/* 3. 3D flip-up on reveal, level at rest (perspective comes from the parent) */
+.wrap, .pain, .vs, .fit2, .give2, .steps3, .tiles, .road, .faq, .hero-r { perspective: 1100px; }
+.rv { rotate: x 14deg; transform-origin: 50% 100%; transition-property: opacity, translate, scale, rotate; }
+.rv.in { rotate: x 0deg; }
+@media (prefers-reduced-motion: reduce) { .rv { rotate: none !important; } }
