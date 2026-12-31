@@ -67,14 +67,7 @@
   function onScroll() {
     ticking = false;
     const vh = window.innerHeight;
-    if (!window.matchMedia("(hover: hover)").matches) {
-      tilt.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        const p = ((r.top + r.height / 2) / vh - 0.5);         // -0.5 (top) .. 0.5 (bottom)
-        el.style.transform = "perspective(900px) rotateX(" + (p * 10).toFixed(2) + "deg)";
-      });
-    }
+    // (phones: no scroll tilt. Cards flip up flat as they reveal and stay perfectly level at rest.)
     // timeline draws as you scroll through it
     const road = document.querySelector(".road");
     if (road) {
