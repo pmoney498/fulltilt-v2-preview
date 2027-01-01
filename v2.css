@@ -378,3 +378,5 @@ blockquote { text-align: center; max-width: 640px; margin-left: auto; margin-rig
 .tile b small.u { font: 800 0.42em/1 var(--sans); margin-left: 4px; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: baseline; }
 /* form header: the official brand mark (gold on racing green, from the logo master), no recolor */
 .brand-mini { filter: none; height: 36px; width: 36px; border-radius: 9px; }
+@media (max-width: 360px) { .tile b { font-size: 34px; } .tile b small.u { font-size: 0.4em; } }
+.tile b { white-space: nowrap; }
