@@ -362,3 +362,5 @@ blockquote { margin: 26px 0 0; padding: 20px 22px; border-radius: 16px; backgrou
 /* Meet Parker story centered under its centered heading */
 .bio p { text-align: center; margin-left: auto; margin-right: auto; }
 blockquote { text-align: center; max-width: 640px; margin-left: auto; margin-right: auto; }
+.vs .ft li .ast { color: var(--yellow); text-decoration: none; margin-left: 2px; }
+.vs .ft li span { font-weight: 800; color: var(--green-2); }
