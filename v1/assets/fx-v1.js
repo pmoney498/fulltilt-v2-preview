@@ -14,7 +14,7 @@
       const el = document.querySelector(sel); if (!el) return;
       el.classList.add("intro"); el.style.setProperty("--d", 80 + i * 120 + "ms");
     });
-    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".intro").forEach((el) => el.classList.add("in"))));
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".intro").forEach((el) => el.classList.add("rv-in"))));
   }
 
   const groups = [".plainlist", ".fit", ".fit .card ul", ".give", ".howto", ".faq", ".hc-list", ".stats", ".meet > div"];
@@ -25,11 +25,11 @@
   const seen = new Set();
   if (!reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((ents) => ents.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); }
     }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     targets.forEach(([el, i]) => {
       if (seen.has(el)) return; seen.add(el);
-      if (el.getBoundingClientRect().top < fold * 0.95) { el.classList.add("in", "drawn"); return; }
+      if (el.getBoundingClientRect().top < fold * 0.95) { el.classList.add("rv-in", "drawn"); return; }
       el.classList.add("rv"); el.style.setProperty("--d", Math.min(i, 6) * 90 + "ms");
       io.observe(el);
     });
