@@ -43,7 +43,7 @@
   const tileNums = [...document.querySelectorAll(".tile b")];
   tileNums.forEach((b) => {
     const m = b.textContent.match(/^(\D*)(\d+)(.*)$/);
-    if (!m || b.textContent.indexOf(":") >= 0) return;
+    if (!m || b.textContent.indexOf(":") >= 0 || b.children.length || b.textContent.indexOf("-") >= 0) return;   // ranges (24-72) and tiles with a unit element stay as written
     const [, pre, num, post] = m;
     if (+num === 0) return;
     countUp(b, +num, (n) => pre + n + post);
