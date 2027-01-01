@@ -40,3 +40,4 @@
   .hero-panel .btn-gold, .final .btn-gold { animation: none !important; }
   .hc-list li::after, .plainlist p::before, .howto li::after, .give > div::before { transform: scaleX(1) !important; }
 }
+.stats b .cnt { font: inherit; font-style: normal; color: inherit; display: inline; margin: 0; }
