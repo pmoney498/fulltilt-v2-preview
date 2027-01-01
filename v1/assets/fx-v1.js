@@ -53,7 +53,7 @@
   document.querySelectorAll(".stats b").forEach((b) => {
     const t = b.childNodes.length === 1 ? b.textContent : null;     // plain numbers only (80%+, 7 days)
     const m = t && t.match(/^(\D*)(\d+)(.*)$/);
-    if (!m || +m[2] === 0 || t.indexOf(":") >= 0) return;
+    if (!m || +m[2] === 0 || t.indexOf(":") >= 0 || t.indexOf("-") >= 0) return;   // ranges (24-72 hrs) stay as written
     whenSeen(b, () => countUp(b, +m[2], (n) => m[1] + n + m[3]));
   });
 })();
