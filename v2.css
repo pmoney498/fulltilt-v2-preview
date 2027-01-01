@@ -381,3 +381,6 @@ blockquote { text-align: center; max-width: 640px; margin-left: auto; margin-rig
 @media (max-width: 360px) { .tile b { font-size: 34px; } .tile b small.u { font-size: 0.4em; } }
 .tile b { white-space: nowrap; }
 .tk { animation-duration: 52s; }   /* 7 items now: same reading speed as before */
+/* seamless loop: spacing as a right margin on every item (not flex gap), so each half is exactly 50% of the track */
+.tk { gap: 0; }
+.tk > * { margin-right: 22px; }
